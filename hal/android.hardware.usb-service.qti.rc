@@ -5,6 +5,10 @@ on init
     chown system usb /sys/class/usb_notify/usb_control/disable
     chown system usb /sys/devices/platform/soc/${vendor.usb.device:-a600000.ssusb}/usb_data_enabled
 
+on boot
+    chown system usb /sys/class/qcom-battery/restrict_chg
+    chown system usb /sys/class/qcom-battery/restrict_cur
+
 service vendor.usb-hal /vendor/bin/hw/android.hardware.usb-service.qti
     interface aidl android.hardware.usb.IUsb/default
     class hal
